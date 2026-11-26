@@ -1,0 +1,22 @@
+# UNØ typed task records v0.5, browser-only, no DØS
+page "UNØ Records"
+text "タイトル・メモ・完了状態を別々に管理するレコード型の試作です。"
+text "データはブラウザーのメモリにだけ保持されます。"
+let tasks = tasklist()
+let title = ""
+let note = ""
+input title "新しいタスク名"
+input note "新しいタスクのメモ"
+button "タスクを追加" {
+  if title != "" {
+    add tasks title note
+    set title = ""
+    set note = ""
+  }
+}
+text "登録件数"
+text size(tasks)
+cards tasks
+text "既存タスクのタイトルとメモは入力欄で直接編集できます。"
+text "完了状態はボタンで切替、削除は該当するタスクのボタンから行えます。"
+text "最大64件、1項目256文字。更新・終了で消えます。"

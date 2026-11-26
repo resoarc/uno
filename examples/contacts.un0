@@ -1,0 +1,10 @@
+# Generic schema experiment. The data is NOT persisted.
+page "UNØ Contacts"
+text "定義したフィールドから入力画面が自動生成されます。"
+text "例：名前はtext、年齢はint、利用中はbool。"
+let contacts = recordset("name:text", "age:int", "active:bool")
+text "登録件数"
+text size(contacts)
+rows contacts
+text "編集・削除後も、レコードIDは再利用しません。"
+text "ブラウザー内の一時データです。個人情報は入力しないでください。"

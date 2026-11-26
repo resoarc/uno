@@ -1,0 +1,25 @@
+# UNØ Task List v0.4: pure in-browser state. No storage, network, DØS.
+page "UNØ Tasks"
+text "Rust/WebAssemblyで動く小さなタスク管理アプリ"
+text "入力はこの画面の一時メモリだけに保持されます。"
+let title = ""
+let note = ""
+let tasks = []
+input title "タスク名"
+input note "メモ"
+button "追加する" {
+  if title != "" {
+    push tasks title + " ／ " + note
+    set title = ""
+    set note = ""
+  }
+}
+text "登録件数"
+text size(tasks)
+items tasks
+if size(tasks) > 0 {
+  button "最後のタスクを削除" {
+    pop tasks
+  }
+}
+text "最大64件。再読み込みで消えます。DØSは未接続です。"
