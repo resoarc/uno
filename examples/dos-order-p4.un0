@@ -1,0 +1,22 @@
+# UNØ P4 native Rust server, typed DØS app
+page "UNØ Rust Native Orders"
+route "/orders"
+dos orders = recordset("title:text","unit:int","quantity:int","total:int")
+crud orders
+permit "read" "viewer"
+permit "write" "editor"
+permit "delete" "owner"
+on get {
+  if request_query != "" { respond "検索語: " + request_query }
+  else { respond "Rustが業務ロジックを実行中" }
+}
+on post {
+  let subtotal = field_unit * field_quantity
+  if request_op != "delete" {
+    require field_title != "" "品名は必須です"
+    require field_quantity > 0 "数量は1以上"
+    require field_unit >= 0 "単価は0以上"
+    if subtotal >= 10000 { set field_total = subtotal - 1000 }
+    else { set field_total = subtotal }
+  }
+}

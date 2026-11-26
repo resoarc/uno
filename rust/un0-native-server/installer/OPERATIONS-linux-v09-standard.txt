@@ -1,0 +1,36 @@
+UN0 / D0S v0.9 Developer Preview - Linux Standard operations
+INTERNAL QA CANDIDATE. NOT AUTHORIZED FOR PUBLIC DISTRIBUTION.
+
+Scope: a disposable, isolated local test VM with synthetic data only.
+The runtime and Witness run as distinct non-root system accounts.
+The local Witness is not an independent off-host trust anchor.
+No production, public listener, live migration, or recovery guarantee.
+
+After following README.txt, verify the installed executable reports:
+  /opt/un0-demo09/bin/un0 capabilities preview
+  /opt/un0-demo09/bin/un0 capabilities native
+Expected: preview_v09=true;scope=local-legacy-demo and catalog_v4=false.
+
+Inspect service status:
+  systemctl status un0-demo09-runtime un0-demo09-witness
+Inspect recent local Witness logs:
+  sudo journalctl -u un0-demo09-witness -n 50 --no-pager
+Review logs locally; redact any sensitive content before sharing.
+The installer configures hourly maintenance, 30-day retention of recent
+detail events and a 1 GiB archive budget per instance. Finalized history
+may be archived while complete transaction boundaries are preserved.
+If quota, I/O or verification warnings appear, stop the isolated test and
+preserve evidence. Do not bypass protection, alter keys or discard evidence.
+Long-duration maintenance is not independently certified by this preview.
+
+Stop a test instance:
+  sudo systemctl stop un0-demo09-runtime un0-demo09-witness
+Services are enabled for subsequent boot. Stopping is not uninstalling.
+To finish testing, discard the disposable VM after saving only non-sensitive
+review evidence. Do not perform these actions on an existing live system.
+
+V4 catalog, migration, manual archive/recovery operations and external
+deployment are outside the restricted executable scope. This document does
+not authorize those operations. No production safety guarantee.
+Retain the original archive and its licenses with the installed runtime.
+Security reports: resoarc0001@gmail.com; see SECURITY.md.

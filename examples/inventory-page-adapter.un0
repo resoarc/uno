@@ -1,0 +1,18 @@
+# Experimental UNØ adapter fixture; not a production route.
+table inventory = recordset("name:text","quantity:int","unit_price:int","amount:int","locked:bool") {
+  page "Inventory"
+  route "/inventory"
+  permit "read" "viewer"
+  permit "write" "editor"
+  permit "delete" "owner"
+  on post {
+    if request_op == "delete" {
+      require not field_locked "Locked inventory"
+    } else {
+      require field_name != "" "Name required"
+      require field_quantity >= 0 and field_quantity <= 1000000 "Quantity out of range"
+      require field_unit_price >= 0 and field_unit_price <= 1000000 "Price out of range"
+      set field_amount = field_quantity * field_unit_price
+    }
+  }
+}
